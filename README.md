@@ -237,6 +237,10 @@ closure, on the consumer's own `pkgs`. The output exposes the `lavish-axi`
 executable and installs the upstream skill at
 `share/lavish-axi/skill/SKILL.md`.
 
+The build uses `pkgs.pnpm_11` rather than the channel's default `pnpm`, so one
+dependency hash serves nixos-26.05 and nixos-26.11 alike (both ship pnpm
+11.27.0). A `pkgs` with no `pnpm_11` fails to evaluate.
+
 | Argument | Type | Default | Description |
 | --- | --- | --- | --- |
 | `pkgs` | package set (nixpkgs instance) | **required** | The consumer's `pkgs`. |
