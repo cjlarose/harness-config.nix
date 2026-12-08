@@ -1,7 +1,7 @@
 { lib
 , stdenv
 , nodejs_26
-, pnpm
+, pnpm_11
 , pnpmConfigHook
 , fetchPnpmDeps
 , makeWrapper
@@ -30,13 +30,14 @@ stdenv.mkDerivation (finalAttrs: {
   # A fixed dependency closure keeps the package reproducible with the source pin.
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
-    fetcherVersion = 3;
-    hash = "sha256-y4KeFqPF02TBSlP1mgyj5UFx0Q98ip890xYkBAYF4qY=";
+    fetcherVersion = 5;
+    pnpm = pnpm_11;
+    hash = "sha256-PXu348QqFxeBFSGD2oUt3/v/G/Gpi3wVO42pCk5Qpf4=";
   };
 
   nativeBuildInputs = [
     nodejs_26
-    pnpm
+    pnpm_11
     pnpmConfigHook
     makeWrapper
   ];
